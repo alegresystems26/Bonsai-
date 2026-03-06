@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gran Bonsai | Carpintería Japonesa de Autor</title>
+    <meta name="description" content="Diseño y fabricación de paneles Shoji, mobiliario Zen y carpintería de autor a medida.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bonsai-dark': '#1A1A18',
+                        'bonsai-wood': '#967E60', /* Un tono madera más "roble/petiribí" */
+                        'bonsai-cream': '#F5F2EB',
+                        'bonsai-stone': '#A8A29E',
+                        'bonsai-paper': '#FDFBF7'
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px rgba(150, 126, 96, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- Locus Premium Core Styles --- */
+        body {
+            background-color: #F5F2EB;
+            color: #1A1A18;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F5F2EB; }
+        ::-webkit-scrollbar-thumb { background: #967E60; border-radius: 3px; }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(245, 242, 235, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(150, 126, 96, 0.1);
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .stagger-1 { transition-delay: 100ms; }
+        .stagger-2 { transition-delay: 200ms; }
+        .stagger-3 { transition-delay: 300ms; }
+
+        /* Image Zoom Effect */
+        .img-zoom-container { overflow: hidden; }
+        .img-zoom-element { transition: transform 0.8s ease; }
+        .img-zoom-container:hover .img-zoom-element { transform: scale(1.05); }
+
+        /* Modal Logic */
+        #quoteModal { transition: opacity 0.3s ease, visibility 0.3s ease; }
+        #quoteModal.hidden-modal { opacity: 0; visibility: hidden; pointer-events: none; }
+        #quoteModal.visible-modal { opacity: 1; visibility: visible; pointer-events: auto; }
+        .modal-content { transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        #quoteModal.visible-modal .modal-content { transform: translateY(0); }
+
+        /* Accordion Customization */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] summary ~ * { animation: sweep .3s ease-in-out; }
+        @keyframes sweep { 0% {opacity: 0; transform: translateY(-10px)} 100% {opacity: 1; transform: translateY(0)} }
+    </style>
+</head>
+<body class="antialiased selection:bg-bonsai-wood selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full border border-bonsai-dark flex items-center justify-center">
+                    <div class="w-2 h-2 bg-bonsai-dark rounded-full"></div>
+                </div>
+                <span class="font-serif text-xl font-semibold tracking-wide text-bonsai-dark">GRAN BONSAI</span>
+            </div>
+            <button onclick="openModal()" class="hidden md:block px-6 py-2 border border-bonsai-dark text-bonsai-dark text-xs uppercase tracking-widest hover:bg-bonsai-dark hover:text-bonsai-cream transition-colors duration-300">
+                Cotizar Proyecto
+            </button>
+            <button onclick="openModal()" class="md:hidden text-bonsai-dark">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- Imagen Hero de alto impacto -->
+            <img src="https://i.pinimg.com/1200x/05/67/00/0567004be72a287bd78344dea0fa8a52.jpg" alt="Ambiente Zen" class="w-full h-full object-cover object-center brightness-[0.85]">
+            <div class="absolute inset-0 bg-gradient-to-t from-bonsai-dark/40 via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16">
+            <p class="reveal text-white/90 text-xs md:text-sm uppercase tracking-[0.4em] mb-6">Carpintería Japonesa de Autor</p>
+            <h1 class="reveal stagger-1 font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-8 leading-tight drop-shadow-lg">
+                El Lujo del <br> <span class="italic font-light text-bonsai-paper">Silencio</span>
+            </h1>
+            <p class="reveal stagger-2 text-white/90 text-lg font-light mb-12 max-w-2xl mx-auto leading-relaxed">
+                Transformamos el caos en calma. Paneles Shoji, divisiones minimalistas y mobiliario que respeta la nobleza de la madera y la luz de tu espacio.
+            </p>
+            <div class="reveal stagger-3 flex flex-col md:flex-row gap-5 justify-center items-center">
+                <button onclick="openModal()" class="px-10 py-4 bg-bonsai-cream text-bonsai-dark min-w-[220px] hover:shadow-glow transition-all duration-300">
+                    <span class="text-xs uppercase tracking-widest font-semibold">Iniciar Proyecto</span>
+                </button>
+                <a href="#catalogo" class="text-white hover:text-bonsai-cream text-xs uppercase tracking-widest border-b border-white/40 pb-1 transition-colors">
+                    Explorar Colección
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </header>
+
+    <!-- Authority Strip -->
+    <section class="py-10 border-b border-bonsai-wood/10 bg-white">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center gap-8 md:gap-24 text-bonsai-stone">
+            <div class="flex items-center gap-3 reveal">
+                <span class="text-bonsai-wood font-serif text-2xl italic">15</span>
+                <span class="text-[10px] uppercase tracking-widest font-medium text-bonsai-dark">Años de Trayectoria</span>
+            </div>
+            <div class="flex items-center gap-3 reveal stagger-1">
+                <span class="text-bonsai-wood font-serif text-2xl italic">100%</span>
+                <span class="text-[10px] uppercase tracking-widest font-medium text-bonsai-dark">Fabricación Artesanal</span>
+            </div>
+            <div class="flex items-center gap-3 reveal stagger-2">
+                <span class="text-bonsai-wood font-serif text-2xl italic">No.1</span>
+                <span class="text-[10px] uppercase tracking-widest font-medium text-bonsai-dark">En Estilo Japandi</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bento Grid Collection -->
+    <section id="catalogo" class="py-24 px-4 md:px-6 max-w-7xl mx-auto">
+        <div class="mb-16 text-center">
+            <h2 class="reveal font-serif text-4xl md:text-5xl text-bonsai-dark mb-4">Colección Atemporal</h2>
+            <p class="reveal stagger-1 text-bonsai-stone max-w-xl mx-auto font-light text-sm md:text-base">Piezas que no ocupan espacio, sino que lo crean.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[350px] md:auto-rows-[450px]">
+            
+            <!-- Card 1: Shoji -->
+            <div class="reveal md:col-span-2 group relative rounded-sm overflow-hidden img-zoom-container shadow-sm cursor-pointer" onclick="openModal('Paneles Shoji')">
+                <img src="https://i.pinimg.com/1200x/ab/2a/83/ab2a83496be5de96d85189ec9d740680.jpg" class="w-full h-full object-cover img-zoom-element" alt="Paneles Shoji">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all duration-500"></div>
+                <div class="absolute bottom-0 left-0 p-8 w-full bg-gradient-to-t from-black/80 to-transparent">
+                    <h3 class="text-white font-serif text-3xl mb-1">Paneles Shoji</h3>
+                    <p class="text-white/80 font-light text-sm mb-4">Divisiones de luz. Papel de arroz importado y madera maciza.</p>
+                    <span class="text-[10px] uppercase tracking-widest text-white border-b border-white/50 pb-1">Ver Detalles</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Mobiliario -->
+            <div class="reveal stagger-1 group relative rounded-sm overflow-hidden img-zoom-container shadow-sm cursor-pointer" onclick="openModal('Mobiliario Zen')">
+                <img src="https://i.pinimg.com/736x/a5/c0/f3/a5c0f356f16d6314f601477a91d143cb.jpg" class="w-full h-full object-cover img-zoom-element" alt="Mobiliario Zen">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all"></div>
+                <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-black/80 to-transparent">
+                    <h3 class="text-white font-serif text-2xl mb-1">Mobiliario Zen</h3>
+                    <p class="text-white/80 font-light text-xs">Mesas bajas y tatamis.</p>
+                </div>
+            </div>
+
+            <!-- Card 3: Puertas -->
+            <div class="reveal stagger-2 group relative rounded-sm overflow-hidden img-zoom-container shadow-sm cursor-pointer" onclick="openModal('Puertas a Medida')">
+                <img src="https://i.pinimg.com/1200x/53/8a/ed/538aed4483114af4d85c9dcc2090a8d1.jpg" class="w-full h-full object-cover img-zoom-element" alt="Puertas Fusuma">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all"></div>
+                <div class="absolute bottom-0 left-0 p-6 w-full bg-gradient-to-t from-black/80 to-transparent">
+                    <h3 class="text-white font-serif text-2xl mb-1">Puertas Fusuma</h3>
+                    <p class="text-white/80 font-light text-xs">Cerramientos opacos de diseño.</p>
+                </div>
+            </div>
+
+            <!-- Card 4: Proyectos Integrales -->
+            <div class="reveal stagger-3 md:col-span-2 group relative rounded-sm overflow-hidden img-zoom-container shadow-sm cursor-pointer" onclick="openModal('Proyecto Integral')">
+                <img src="https://i.pinimg.com/1200x/45/48/40/45484016e012ef016320d0f6147cfb63.jpg" class="w-full h-full object-cover img-zoom-element" alt="Espacio Integral">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all"></div>
+                <div class="absolute bottom-0 left-0 p-8 w-full bg-gradient-to-t from-black/80 to-transparent">
+                    <h3 class="text-white font-serif text-3xl mb-1">Espacios Integrales</h3>
+                    <p class="text-white/80 font-light text-sm mb-4">Diseño completo de ambientes. Armonía visual total.</p>
+                    <span class="text-[10px] uppercase tracking-widest text-white border-b border-white/50 pb-1">Consultar Diseño</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: EL MÉTODO (Process) -->
+    <section class="py-20 bg-white border-y border-bonsai-wood/10">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-bonsai-wood text-xs uppercase tracking-widest font-semibold">El Proceso</span>
+                <h2 class="font-serif text-3xl md:text-4xl text-bonsai-dark mt-3">Arquitectura a Medida</h2>
+                <div class="w-20 h-px bg-bonsai-wood mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-12 left-0 w-full h-px bg-bonsai-stone/20 -z-10"></div>
+
+                <!-- Step 1 -->
+                <div class="reveal text-center bg-white p-4">
+                    <div class="w-24 h-24 mx-auto bg-bonsai-cream rounded-full flex items-center justify-center mb-6 border border-bonsai-wood/20 shadow-sm">
+                        <svg class="w-10 h-10 text-bonsai-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-xl text-bonsai-dark mb-3">1. Consultoría & Diseño</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed px-4">
+                        No vendemos productos estandarizados. Visitamos tu espacio, tomamos medidas milimétricas y diseñamos una solución que armonice con tu arquitectura actual.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="reveal stagger-1 text-center bg-white p-4">
+                    <div class="w-24 h-24 mx-auto bg-bonsai-cream rounded-full flex items-center justify-center mb-6 border border-bonsai-wood/20 shadow-sm">
+                        <svg class="w-10 h-10 text-bonsai-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-xl text-bonsai-dark mb-3">2. Ebanistería "Sashimono"</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed px-4">
+                        Fabricación en nuestro taller utilizando técnicas japonesas de encastre. Uniones de madera pura, sin clavos visibles, garantizando durabilidad por generaciones.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="reveal stagger-2 text-center bg-white p-4">
+                    <div class="w-24 h-24 mx-auto bg-bonsai-cream rounded-full flex items-center justify-center mb-6 border border-bonsai-wood/20 shadow-sm">
+                        <svg class="w-10 h-10 text-bonsai-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-xl text-bonsai-dark mb-3">3. Instalación Impecable</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed px-4">
+                        Nuestro equipo especializado realiza el montaje final en tu domicilio. Limpieza, ajuste perfecto y entrega "llave en mano". Tu santuario, listo para habitar.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 reveal">
+                <button onclick="openModal('Solicitud de Consultoría')" class="text-bonsai-dark border-b border-bonsai-dark pb-1 text-xs uppercase tracking-widest hover:text-bonsai-wood hover:border-bonsai-wood transition-all">
+                    Agendar Consultoría de Diseño
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: EXCELENCIA MATERIAL (Details Gallery) -->
+    <section class="py-24 bg-bonsai-dark text-bonsai-cream relative overflow-hidden">
+        <!-- Background Pattern subtle -->
+        <div class="absolute inset-0 opacity-5" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'0 0 2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Text Content -->
+                <div class="reveal order-2 lg:order-1">
+                    <h2 class="font-serif text-4xl lg:text-5xl mb-8 leading-tight">La Nobleza de <br>la Materia Prima</h2>
+                    
+                    <div class="space-y-8">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-bonsai-wood/20 flex-shrink-0 flex items-center justify-center rounded-sm">
+                                <span class="text-bonsai-wood font-serif text-xl">01</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-serif text-white mb-2">Madera de Petiribí y Roble</h4>
+                                <p class="text-gray-400 font-light text-sm leading-relaxed">Seleccionamos tablones con veta perfecta. Maderas estacionadas naturalmente para evitar torsiones y tratadas con aceites orgánicos que realzan su aroma y tacto.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-bonsai-wood/20 flex-shrink-0 flex items-center justify-center rounded-sm">
+                                <span class="text-bonsai-wood font-serif text-xl">02</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-serif text-white mb-2">Papel Shoji Importado</h4>
+                                <p class="text-gray-400 font-light text-sm leading-relaxed">Utilizamos papel sintético japonés de alta tecnología: lavable, irrompible y con la misma calidez difusa del papel de arroz tradicional.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-bonsai-wood/20 flex-shrink-0 flex items-center justify-center rounded-sm">
+                                <span class="text-bonsai-wood font-serif text-xl">03</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-serif text-white mb-2">Manos Expertas</h4>
+                                <p class="text-gray-400 font-light text-sm leading-relaxed">Cada pieza es lijada a mano. Sin procesos industriales masivos. Es carpintería lenta para clientes que valoran la perfección.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Asymmetrical Gallery -->
+                <div class="reveal stagger-1 order-1 lg:order-2 grid grid-cols-2 gap-4 h-[600px]">
+                    <div class="col-span-2 h-[280px] overflow-hidden rounded-sm relative group">
+                        <img src="https://i.pinimg.com/736x/c0/0d/95/c00d95cbdee211203affc5edbf163521.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Detalle Madera">
+                        <div class="absolute bottom-4 left-4 bg-black/50 backdrop-blur px-3 py-1 text-[10px] uppercase text-white tracking-widest">Encastres Perfectos</div>
+                    </div>
+                    <div class="h-[300px] overflow-hidden rounded-sm relative group">
+                        <img src="https://i.pinimg.com/736x/1c/c2/5d/1cc25d543fa5559b5712d7ddaf41c55f.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Papel Shoji">
+                    </div>
+                    <div class="h-[300px] overflow-hidden rounded-sm relative group">
+                        <img src="https://i.pinimg.com/1200x/f2/5a/e0/f25ae0c692a2112ec7c1ae363a84f4b7.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Taller Artesanal">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: FAQ (Objection Handling) -->
+    <section class="py-20 bg-bonsai-cream">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-serif text-3xl text-bonsai-dark mb-2">Preguntas Frecuentes</h2>
+                <p class="text-sm text-gray-500">Todo lo que necesitas saber antes de transformar tu espacio.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <details class="group reveal bg-white border border-gray-200 rounded-sm overflow-hidden transition-all duration-300 open:shadow-lg">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none text-bonsai-dark font-medium hover:bg-gray-50 transition-colors">
+                        <span>¿Cuál es el tiempo de fabricación de un proyecto?</span>
+                        <span class="transition-transform duration-300 group-open:rotate-45 text-bonsai-wood text-xl">+</span>
+                    </summary>
+                    <div class="px-6 pb-6 text-sm text-gray-500 font-light leading-relaxed">
+                        Al tratarse de carpintería de autor hecha 100% a medida, nuestros tiempos de producción oscilan entre 45 y 60 días desde la confirmación del diseño. Priorizamos la calidad y el detalle sobre la velocidad industrial.
+                    </div>
+                </details>
+
+                <!-- FAQ 2 -->
+                <details class="group reveal stagger-1 bg-white border border-gray-200 rounded-sm overflow-hidden transition-all duration-300 open:shadow-lg">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none text-bonsai-dark font-medium hover:bg-gray-50 transition-colors">
+                        <span>¿Realizan envíos e instalaciones al interior del país?</span>
+                        <span class="transition-transform duration-300 group-open:rotate-45 text-bonsai-wood text-xl">+</span>
+                    </summary>
+                    <div class="px-6 pb-6 text-sm text-gray-500 font-light leading-relaxed">
+                        Sí. Para proyectos en el interior, diseñamos un sistema de embalaje reforzado de madera. Podemos enviar al equipo de instalación (con viáticos a cargo del cliente) o enviar instructivos detallados y videollamada técnica para que tu carpintero local realice el montaje.
+                    </div>
+                </details>
+
+                <!-- FAQ 3 -->
+                <details class="group reveal stagger-2 bg-white border border-gray-200 rounded-sm overflow-hidden transition-all duration-300 open:shadow-lg">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none text-bonsai-dark font-medium hover:bg-gray-50 transition-colors">
+                        <span>Soy Arquitecto/Diseñador, ¿trabajan con planos de terceros?</span>
+                        <span class="transition-transform duration-300 group-open:rotate-45 text-bonsai-wood text-xl">+</span>
+                    </summary>
+                    <div class="px-6 pb-6 text-sm text-gray-500 font-light leading-relaxed">
+                        Absolutamente. Colaboramos frecuentemente con estudios de arquitectura. Podemos materializar tu diseño técnico o asesorarte sobre la factibilidad constructiva de los paneles Shoji y mobiliario Zen para tus obras.
+                    </div>
+                </details>
+
+                <!-- FAQ 4 -->
+                <details class="group reveal stagger-3 bg-white border border-gray-200 rounded-sm overflow-hidden transition-all duration-300 open:shadow-lg">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none text-bonsai-dark font-medium hover:bg-gray-50 transition-colors">
+                        <span>¿Los paneles de papel son resistentes?</span>
+                        <span class="transition-transform duration-300 group-open:rotate-45 text-bonsai-wood text-xl">+</span>
+                    </summary>
+                    <div class="px-6 pb-6 text-sm text-gray-500 font-light leading-relaxed">
+                        Es la duda más común. No usamos papel de arroz frágil. Importamos un compuesto laminado japonés que es lavable, resistente a rasgaduras y no amarillea con el tiempo, manteniendo la estética tradicional pero con durabilidad moderna.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#151513] text-white/40 py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-start gap-10">
+            <div class="max-w-xs">
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-6 h-6 rounded-full border border-white/40 flex items-center justify-center">
+                        <div class="w-1.5 h-1.5 bg-white/40 rounded-full"></div>
+                    </div>
+                    <h4 class="font-serif text-white text-lg">GRAN BONSAI</h4>
+                </div>
+                <p class="text-xs font-light leading-relaxed mb-6">
+                    Rescatando la tradición japonesa en un mundo de ruido. Diseño consciente, materiales nobles y espacios que sanan.
+                </p>
+            </div>
+            
+            <div class="flex flex-col gap-4 text-sm">
+                <span class="text-white font-serif mb-2">Contacto</span>
+                <a href="#" onclick="sendToWhatsapp(event)" class="hover:text-bonsai-wood transition-colors">WhatsApp Directo</a>
+                <a href="https://instagram.com" target="_blank" class="hover:text-bonsai-wood transition-colors">Instagram @gran.bonsai</a>
+                <a href="mailto:hola@granbonsai.com" class="hover:text-bonsai-wood transition-colors">hola@granbonsai.com</a>
+            </div>
+
+            <div class="flex flex-col gap-4 text-sm">
+                <span class="text-white font-serif mb-2">Legal</span>
+                <a href="#" class="hover:text-bonsai-wood transition-colors">Términos y Condiciones</a>
+                <a href="#" class="hover:text-bonsai-wood transition-colors">Política de Privacidad</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-white/5 flex justify-between items-center">
+            <p class="text-[10px] uppercase tracking-widest">© 2024 Gran Bonsai. Buenos Aires, Argentina.</p>
+            <p class="text-[10px] uppercase tracking-widest">Designed by Locus Labs</p>
+        </div>
+    </footer>
+
+    <!-- MODAL DE PRE-CALIFICACIÓN (High Ticket Funnel) -->
+    <div id="quoteModal" class="fixed inset-0 z-[100] hidden-modal flex items-end md:items-center justify-center">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="modal-content relative bg-bonsai-cream w-full md:max-w-lg md:rounded-sm shadow-2xl h-[90vh] md:h-auto flex flex-col">
+            
+            <!-- Header Modal -->
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center bg-white">
+                <div>
+                    <h3 class="font-serif text-2xl text-bonsai-dark">Tu Proyecto</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-wide">Paso 1 de 1: Personalización</p>
+                </div>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-bonsai-dark p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Body Form -->
+            <div class="p-6 md:p-8 overflow-y-auto flex-1">
+                <form id="leadForm" onsubmit="sendToWhatsapp(event)" class="space-y-5">
+                    
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Interés Principal</label>
+                        <select id="interest" class="w-full bg-white border border-gray-300 p-3 text-bonsai-dark focus:outline-none focus:border-bonsai-wood transition-colors rounded-none appearance-none">
+                            <option value="Paneles Shoji">Paneles Shoji (Divisiones)</option>
+                            <option value="Mobiliario Zen">Mobiliario Zen</option>
+                            <option value="Puertas Fusuma">Puertas / Placares</option>
+                            <option value="Proyecto Integral">Proyecto Integral (Habitación Completa)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Medidas Aproximadas (Opcional)</label>
+                        <input type="text" id="measures" placeholder="Ej: 3m ancho x 2.4m alto" class="w-full bg-white border border-gray-300 p-3 text-bonsai-dark focus:outline-none focus:border-bonsai-wood transition-colors rounded-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Ubicación de la Obra</label>
+                        <input type="text" id="location" required placeholder="Tu ciudad / barrio" class="w-full bg-white border border-gray-300 p-3 text-bonsai-dark focus:outline-none focus:border-bonsai-wood transition-colors rounded-none">
+                    </div>
+
+                    <div class="bg-bonsai-wood/10 p-4 border-l-2 border-bonsai-wood">
+                        <p class="text-xs text-bonsai-dark/80 italic leading-relaxed">
+                            "Entiendo que Gran Bonsai realiza trabajos artesanales a medida y que los tiempos de producción son de 45-60 días."
+                        </p>
+                    </div>
+
+                    <button type="submit" class="w-full bg-bonsai-dark text-white py-4 hover:bg-bonsai-wood transition-all duration-300 shadow-xl hover:shadow-2xl flex items-center justify-center gap-2 group mt-4">
+                        <span class="text-sm uppercase tracking-widest">Solicitar Cotización en WhatsApp</span>
+                        <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.463 1.065 2.876 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- ANIMATIONS ON SCROLL (Intersection Observer) ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // --- MODAL LOGIC (With History API for Back Button) ---
+        const modal = document.getElementById('quoteModal');
+        const interestSelect = document.getElementById('interest');
+        let isModalOpen = false;
+
+        function openModal(preSelectedInterest = null) {
+            if(preSelectedInterest) {
+                interestSelect.value = preSelectedInterest;
+            }
+            modal.classList.remove('hidden-modal');
+            modal.classList.add('visible-modal');
+            
+            // Push state to enable back button closing
+            window.history.pushState({modalOpen: true}, "Cotizar", "#cotizar");
+            isModalOpen = true;
+        }
+
+        function closeModal() {
+            modal.classList.remove('visible-modal');
+            modal.classList.add('hidden-modal');
+            
+            if (isModalOpen) {
+                window.history.back(); // Remove the hash from URL
+                isModalOpen = false;
+            }
+        }
+
+        // Handle native browser Back Button
+        window.addEventListener('popstate', function(event) {
+            if (modal.classList.contains('visible-modal')) {
+                modal.classList.remove('visible-modal');
+                modal.classList.add('hidden-modal');
+                isModalOpen = false;
+            }
+        });
+
+        // --- WHATSAPP GENERATOR ---
+        function sendToWhatsapp(e) {
+            e.preventDefault();
+            
+            const interest = document.getElementById('interest').value;
+            const measures = document.getElementById('measures').value;
+            const location = document.getElementById('location').value;
+            
+            // Número de teléfono (Reemplazar con el real del cliente)
+            const phone = "5491100000000"; 
+            
+            const text = `Hola Gran Bonsai, mi nombre es... %0A%0AEstoy interesado en iniciar un proyecto de: *${interest}*.%0A%0A📍 Ubicación: ${location}%0A📏 Medidas aprox: ${measures ? measures : 'A definir'}%0A%0AEntiendo que trabajan a medida y quisiera recibir asesoramiento.`;
+            
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+                nav.style.background = "rgba(245, 242, 235, 0.95)";
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.style.background = "rgba(245, 242, 235, 0.85)";
+            }
+        });
+    </script>
+</body>
+</html>
